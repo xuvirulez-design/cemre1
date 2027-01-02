@@ -55,6 +55,12 @@
         margin-bottom: 20px;
       }
 
+      .gallery {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
       .letter-box {
         display: block;
         width: 100%;
@@ -110,37 +116,52 @@
         keske kendini benim gözlerinle görebilsen, ömrüm, herseyim, hayatimin anlamiiii, dünya güzelimm
       </p>
 
-      <button
-        type="button"
-        class="letter-box"
-        id="openModal"
-        aria-label="Brief vergrößern"
-      >
-        <img src="IMG_4820.JPG" alt="Mektup" />
-      </button>
+      <div class="gallery">
+        <button
+          type="button"
+          class="letter-box"
+          data-src="IMG_4846.jpeg"
+          aria-label="Ersten Brief vergrößern"
+        >
+          <img src="IMG_4846.jpeg" alt="Mektup 1" />
+        </button>
 
-      <p class="hint">Zum Vergrößern auf den Brief tippen</p>
+        <button
+          type="button"
+          class="letter-box"
+          data-src="IMG_4849.jpeg"
+          aria-label="Zweiten Brief vergrößern"
+        >
+          <img src="IMG_4849.jpeg" alt="Mektup 2" />
+        </button>
+      </div>
+
+      <p class="hint">Zum Vergrößern auf ein Bild tippen</p>
     </main>
 
     <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
-      <img src="IMG_4820.JPG" alt="Mektup vergrößert" />
+      <img id="modalImg" src="" alt="Mektup vergrößert" />
     </div>
 
     <script>
-      const openModal = document.getElementById("openModal");
+      const letterButtons = document.querySelectorAll(".letter-box");
       const modal = document.getElementById("modal");
+      const modalImg = document.getElementById("modalImg");
 
-      function showModal() {
-        modal.classList.add("open");
-        modal.setAttribute("aria-hidden", "false");
-      }
+      letterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          modalImg.src = btn.dataset.src;
+          modal.classList.add("open");
+          modal.setAttribute("aria-hidden", "false");
+        });
+      });
 
       function hideModal() {
         modal.classList.remove("open");
         modal.setAttribute("aria-hidden", "true");
+        modalImg.src = "";
       }
 
-      openModal.addEventListener("click", showModal);
       modal.addEventListener("click", hideModal);
 
       document.addEventListener("keydown", (event) => {
